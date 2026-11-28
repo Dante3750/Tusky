@@ -559,7 +559,8 @@ class TimelineFragment :
     override fun onViewAccount(id: String) {
         if ((
                 viewModel.kind == TimelineViewModel.Kind.USER ||
-                    viewModel.kind == TimelineViewModel.Kind.USER_WITH_REPLIES
+                    viewModel.kind == TimelineViewModel.Kind.USER_WITH_REPLIES ||
+                    viewModel.kind == TimelineViewModel.Kind.USER_PINNED
                 ) &&
             viewModel.id == id
         ) {
