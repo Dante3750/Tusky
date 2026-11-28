@@ -27,4 +27,13 @@
         android:textSize="?attr/status_text_medium"
         android:textStyle="bold" />
 
+    <Button
+        android:id="@+id/status_filter_edit_filter"
+        style="@style/TuskyButton.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="0dp"
+        android:text="@string/filter_edit_title"
+        android:textSize="?attr/status_text_medium" />
+
 </LinearLayout>

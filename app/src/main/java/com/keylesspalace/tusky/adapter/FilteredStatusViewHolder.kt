@@ -14,14 +14,19 @@
  * see <http://www.gnu.org/licenses>. */
 package com.keylesspalace.tusky.adapter
 
+import android.app.Activity
+import android.content.Intent
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
 import com.keylesspalace.tusky.R
+import com.keylesspalace.tusky.components.filters.EditFilterActivity
 import com.keylesspalace.tusky.components.notifications.NotificationsViewHolder
 import com.keylesspalace.tusky.databinding.ItemStatusFilteredBinding
 import com.keylesspalace.tusky.entity.Filter
 import com.keylesspalace.tusky.entity.FilterResult
 import com.keylesspalace.tusky.interfaces.StatusActionListener
 import com.keylesspalace.tusky.util.StatusDisplayOptions
+import com.keylesspalace.tusky.util.startActivityWithSlideInAnimation
 import com.keylesspalace.tusky.viewdata.NotificationViewData
 import com.keylesspalace.tusky.viewdata.StatusViewData
 
@@ -57,5 +62,21 @@ class FilteredStatusViewHolder(
             R.string.status_filter_placeholder_label_format,
             matchedFilterTitle
         )
+
+        // Let the user quickly change the filter that caused the warning, e.g. from "warn" to "hide"
+        val matchedFilter = matchedFilterResult?.filter
+        binding.statusFilterEditFilter.isVisible = matchedFilter != null
+        binding.statusFilterEditFilter.setOnClickListener {
+            if (matchedFilter == null) return@setOnClickListener
+            val context = itemView.context
+            val intent = Intent(context, EditFilterActivity::class.java).apply {
+                putExtra(EditFilterActivity.FILTER_TO_EDIT, matchedFilter)
+            }
+            if (context is Activity) {
+                context.startActivityWithSlideInAnimation(intent)
+            } else {
+                context.startActivity(intent)
+            }
+        }
     }
 }
